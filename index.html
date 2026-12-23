@@ -198,7 +198,7 @@ function ensureDict(cb) {
   if (!__dictLoading) {
     __dictLoading = new Promise(function (res) {
       const s = document.createElement("script");
-      s.src = "./wfd_dict.js?v=12-23 21:56";
+      s.src = "./wfd_dict.js?v=12-23 22:01";
       s.onload = function () { window.__dictReady = 1; res(); };
       s.onerror = function () { res(); };
       document.head.appendChild(s);
@@ -507,8 +507,19 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
 }
 </script>
 <script>
-var WFD_VER="12-23 21:56";
-fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===WFD_VER)return;var K="pte36.reload.wfd."+WFD_VER;if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1");if(window.caches)caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("wfd")===0}).map(function(k){return caches.delete(k)})}).then(function(){location.reload()});else location.reload()}).catch(function(){});
+var __VER="12-23 22:01";
+fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.v||j.v===__VER)return;
+  var K="pte36.reload.wfd."+__VER;
+  if(sessionStorage.getItem(K))return;
+  sessionStorage.setItem(K,"1");
+  var done=function(){location.reload();};
+  if(window.caches){
+    caches.keys().then(function(ks){
+      return Promise.all(ks.filter(function(k){return k.indexOf("wfd")===0;}).map(function(k){return caches.delete(k);}));
+    }).then(done).catch(done);
+  }else{done();}
+}).catch(function(){});
 </script>
 </body>
 </html>
