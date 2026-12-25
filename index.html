@@ -73,6 +73,21 @@ textarea{width:100%;min-height:150px;border:0;outline:none;font-size:16px;line-h
 .phon{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:13px;color:#5b646e}
 .phon b{font-weight:400;color:#7c8794;margin-right:4px}
 .phon button{border:0;background:none;font-size:14px;color:var(--teal)}
+/* 发音按钮：做成圆形小图标，去掉 emoji 的丑样子 */
+.phon button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;padding:0;margin-left:4px;
+  border:0;background:rgba(43,179,177,.10);color:var(--teal);
+  font-size:0;line-height:0;vertical-align:middle;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,transform .1s;
+}
+.phon button::before{
+  content:"";width:14px;height:14px;display:block;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12zm-2.5-8.8v2.06a6.5 6.5 0 0 1 0 12.48v2.06A8.5 8.5 0 0 0 14 3.2z'/></svg>") center/contain no-repeat;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12zm-2.5-8.8v2.06a6.5 6.5 0 0 1 0 12.48v2.06A8.5 8.5 0 0 0 14 3.2z'/></svg>") center/contain no-repeat;
+}
+.phon button:active{background:rgba(43,179,177,.22);transform:scale(.94)}
 .sect{margin-top:14px}
 .lbl{display:inline-block;font-size:12px;color:#177f7d;background:#eefafa;padding:2px 8px;border-radius:6px;margin-bottom:6px}
 .sect p{margin:4px 0;font-size:14px;line-height:1.7}
@@ -198,7 +213,7 @@ function ensureDict(cb) {
   if (!__dictLoading) {
     __dictLoading = new Promise(function (res) {
       const s = document.createElement("script");
-      s.src = "./wfd_dict.js?v=12-25 09:02";
+      s.src = "./wfd_dict.js?v=12-25 10:57";
       s.onload = function () { window.__dictReady = 1; res(); };
       s.onerror = function () { res(); };
       document.head.appendChild(s);
@@ -507,7 +522,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
 }
 </script>
 <script>
-var __VER="12-25 09:02";
+var __VER="12-25 10:57";
 fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.v||j.v===__VER)return;
   var K="pte36.reload.wfd."+__VER;
