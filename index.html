@@ -213,7 +213,7 @@ function ensureDict(cb) {
   if (!__dictLoading) {
     __dictLoading = new Promise(function (res) {
       const s = document.createElement("script");
-      s.src = "./wfd_dict.js?v=12-26 00:14";
+      s.src = "./wfd_dict.js?v=12-26 07:04";
       s.onload = function () { window.__dictReady = 1; res(); };
       s.onerror = function () { res(); };
       document.head.appendChild(s);
@@ -522,7 +522,7 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
 }
 </script>
 <script>
-var __VER="12-26 00:14";
+var __VER="12-26 07:04";
 fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.v||j.v===__VER)return;
   var K="pte36.reload.wfd."+__VER;
